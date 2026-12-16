@@ -29,7 +29,23 @@ def desenhar_canal(altura, largura, rng, n_passos=200):
     a cada passo. Ligue os pontos com cv2.line.
     """
     # TODO: ponto inicial no topo, loop de passos (dy fixo, dx aleatório), cv2.line na máscara
-    raise NotImplementedError
+    mascara =np.zeros((altura, largura), dtype =np.uint8)
+    y = 0
+    x = largura//2
+    passo_y = 0.95 * altura/n_passos
+    
+    for n in range(n_passos):
+        dx =rng.integers(-3,4)
+        novo_x = x + dx
+        novo_x = np.clip(novo_x, 0, largura -1)
+        novo_y = y + passo_y
+        cv2.line(mascara, (int(round(x)), int(round(y))), (int(round(novo_x)), int(round(novo_y))), 255, 2)
+        x= novo_x
+        y= novo_y
+       
+    return mascara
+
+
 
 
 def renderizar_frame(fundo, mascara, brilho):
