@@ -22,6 +22,21 @@ def criar_fundo(altura, largura, nivel=20, ruido=5, rng=None):
 
     return fundo
 
+
+def _caminhada(mascara, x, y, n_passos, passo_y, rng, espessura, vies, profundidade):
+        altura, largura = mascara.shape
+
+        for n in range(n_passos):
+            dx =rng.integers(-3,4) + vies
+            novo_x = np.clip(x + dx, 0, largura -1)
+            novo_y = y + passo_y
+            cv2.line(mascara, (int(round(x)), int(round(y))), (int(round(novo_x)), int(round(novo_y))), 255, espessura)
+            x= novo_x
+            y= novo_y
+        
+        return mascara
+
+
 def desenhar_canal(altura, largura, rng, n_passos=200):
     """Retorna uma máscara binária (altura, largura) uint8 {0, 255} do canal.
 
@@ -29,21 +44,12 @@ def desenhar_canal(altura, largura, rng, n_passos=200):
     a cada passo. Ligue os pontos com cv2.line.
     """
     # TODO: ponto inicial no topo, loop de passos (dy fixo, dx aleatório), cv2.line na máscara
-    mascara =np.zeros((altura, largura), dtype =np.uint8)
-    y = 0
-    x = largura//2
-    passo_y = 0.95 * altura/n_passos
-    
-    for n in range(n_passos):
-        dx =rng.integers(-3,4)
-        novo_x = x + dx
-        novo_x = np.clip(novo_x, 0, largura -1)
-        novo_y = y + passo_y
-        cv2.line(mascara, (int(round(x)), int(round(y))), (int(round(novo_x)), int(round(novo_y))), 255, 2)
-        x= novo_x
-        y= novo_y
-       
+    mascara = np.zeros((altura, largura), dtype=np.uint8)
+    passo_y = 0.95 * altura / n_passos
+    _caminhada(mascara, largura // 2, 0, n_passos, passo_y, rng, 2, 0, 0)
     return mascara
+   
+
 
 
 
